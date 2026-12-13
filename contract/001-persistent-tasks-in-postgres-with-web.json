@@ -1,0 +1,62 @@
+{
+  "commit": "6314fdb26738c570b91bcc5df1e3340a5acf668a",
+  "errors": {
+    "body": {
+      "field": "loc",
+      "list": "detail",
+      "message": "msg",
+      "rule": "type"
+    },
+    "status": 422,
+    "unlisted": {
+      "message": "Tasks are unavailable right now. Please try again later."
+    }
+  },
+  "gitops_app": "ika100-demo/taskboard43-gitops",
+  "plan_id": "001-persistent-tasks-in-postgres-with-web",
+  "repo": "taskboard43-api",
+  "rules": [
+    {
+      "code": "string_too_long",
+      "consumers": [
+        "taskboard43-web"
+      ],
+      "endpoint": "POST /tasks",
+      "field": "title",
+      "id": "title-max",
+      "kind": "max_length",
+      "provider": "taskboard43-api",
+      "role": "provider",
+      "status": 422,
+      "value": 200
+    },
+    {
+      "code": "string_too_short",
+      "consumers": [
+        "taskboard43-web"
+      ],
+      "endpoint": "POST /tasks",
+      "field": "title",
+      "id": "title-min",
+      "kind": "min_length",
+      "provider": "taskboard43-api",
+      "role": "provider",
+      "status": 422,
+      "value": 1
+    },
+    {
+      "code": "missing",
+      "consumers": [
+        "taskboard43-web"
+      ],
+      "endpoint": "POST /tasks",
+      "field": "title",
+      "id": "title-required",
+      "kind": "required",
+      "provider": "taskboard43-api",
+      "role": "provider",
+      "status": 422,
+      "value": true
+    }
+  ]
+}
