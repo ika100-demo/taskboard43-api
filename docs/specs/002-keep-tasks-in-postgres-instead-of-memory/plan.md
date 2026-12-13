@@ -10,6 +10,7 @@ tasks:
     covers: []
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t1
     title: Add the Database module (config, engines, schema, ping) and Postgres test fixtures
     files: [src/taskboard43_api/db.py, tests/conftest.py, tests/test_db.py, docs/env-vars.md]
