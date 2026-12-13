@@ -1,7 +1,7 @@
 ---
 spec_id: 002-keep-tasks-in-postgres-instead-of-memory
 title: Keep tasks in Postgres instead of memory
-status: approved
+status: building
 priority: P1
 shape: service-python
 parent: ika100-demo/taskboard43-gitops:001-persistent-tasks-in-postgres-with-web
@@ -172,3 +172,4 @@ under a lock so that two instances cannot pass it together. Tasks of the in-memo
 
 - 2026-12-13 created from the system plan, with its criteria (spec 147)
 - 2026-12-13 approved
+- 2026-12-13 building
