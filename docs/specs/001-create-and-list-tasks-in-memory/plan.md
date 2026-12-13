@@ -10,6 +10,7 @@ tasks:
     covers: [AC-001.3, AC-001.4, AC-001.7]
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t2
     title: Add POST /tasks and GET /tasks routes and wire them into the app
     files: [src/taskboard43_api/tasks/__init__.py, src/taskboard43_api/tasks/schemas.py, src/taskboard43_api/tasks/routes.py, src/taskboard43_api/main.py, tests/test_task_schemas.py]
