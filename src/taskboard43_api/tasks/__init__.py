@@ -1,3 +1,4 @@
+from taskboard43_api.tasks.routes import router
 from taskboard43_api.tasks.store import (
     MAX_TASKS,
     Task,
@@ -12,4 +13,5 @@ __all__ = [
     "TaskLimitReachedError",
     "TaskStore",
     "get_task_store",
+    "router",
 ]
