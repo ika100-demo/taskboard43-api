@@ -117,7 +117,18 @@ class PostgresTaskStore:
         return StorageUnavailableError("Task storage is unavailable")
 
 
+_stores: dict[int, tuple[Database, PostgresTaskStore]] = {}
+_stores_lock = threading.Lock()
+
+
 def get_task_store(
-    db: Annotated[Database, Depends(get_database)],
+    db: Annotated[Database | None, Depends(get_database)] = None,
 ) -> PostgresTaskStore:
-    return PostgresTaskStore(db)
+    """One store per Database object (keeps spec 001's singleton behaviour)."""
+    database = db if db is not None else get_database()
+    with _stores_lock:
+        cached = _stores.get(id(database))
+        if cached is None or cached[0] is not database:
+            cached = (database, PostgresTaskStore(database))
+            _stores[id(database)] = cached
+        return cached[1]

@@ -24,12 +24,14 @@ tasks:
     covers: [AC-002.1, AC-002.2, AC-002.3, AC-002.4, AC-002.5, AC-002.6, AC-002.7]
     parallel_safe: true
     depends_on: [t1]
+    done: true
   - id: t3
     title: Create the schema at startup and make /ready check the database
     files: [src/taskboard43_api/main.py, tests/test_ready.py]
     covers: [AC-002.3, AC-002.7]
     parallel_safe: true
     depends_on: [t1]
+    done: true
 ---
 
 # Plan — 002 Keep tasks in Postgres instead of memory
