@@ -17,6 +17,7 @@ tasks:
     covers: [AC-002.3, AC-002.6, AC-002.7]
     parallel_safe: true
     depends_on: [t0]
+    done: true
   - id: t2
     title: Add PostgresTaskStore, route tasks through it and answer 503 when storage is down
     files: [src/taskboard43_api/tasks/store.py, src/taskboard43_api/tasks/routes.py, src/taskboard43_api/tasks/__init__.py, tests/test_postgres_task_store.py]

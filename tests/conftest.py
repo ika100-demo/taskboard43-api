@@ -13,8 +13,8 @@ from taskboard43_api.main import app
 
 
 @pytest.fixture()
-def client() -> TestClient:
-    """A TestClient for the FastAPI application."""
+def client(database: Any) -> TestClient:
+    """A TestClient for the FastAPI application, wired to the test Postgres."""
     return TestClient(app)
 
 
@@ -46,6 +46,7 @@ def postgres_url() -> Iterator[str]:
 def database(postgres_url: str) -> Iterator[Any]:
     """A `Database` on the test Postgres with an empty `tasks` table, wired into the app."""
     from sqlalchemy import text
+
     from taskboard43_api.db import Database, get_database
 
     db = Database(postgres_url)
