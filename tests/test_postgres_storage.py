@@ -111,6 +111,7 @@ class Forwarder:
         self._lock = threading.Lock()
         self._sockets: list[socket.socket] = []
         self._listener: socket.socket | None = None
+        self._thread: threading.Thread | None = None
         self.up()
 
     def up(self) -> None:
@@ -119,7 +120,8 @@ class Forwarder:
         listener.bind(("127.0.0.1", self.port))
         listener.listen(64)
         self._listener = listener
-        threading.Thread(target=self._accept, args=(listener,), daemon=True).start()
+        self._thread = threading.Thread(target=self._accept, args=(listener,), daemon=True)
+        self._thread.start()
 
     def _track(self, sock: socket.socket) -> None:
         with self._lock:
@@ -159,8 +161,13 @@ class Forwarder:
     def down(self) -> None:
         if self._listener is not None:
             with contextlib.suppress(OSError):
+                self._listener.shutdown(socket.SHUT_RDWR)
+            with contextlib.suppress(OSError):
                 self._listener.close()
             self._listener = None
+        if self._thread is not None:
+            self._thread.join(timeout=5)
+            self._thread = None
         with self._lock:
             sockets, self._sockets = self._sockets, []
         for sock in sockets:
